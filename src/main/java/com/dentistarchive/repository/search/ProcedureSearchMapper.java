@@ -12,7 +12,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
-import static com.dentistarchive.entity.pricelist.QProcedure.procedure;
+import static com.dentistarchive.entity.QProcedure.procedure;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

@@ -75,6 +75,15 @@ public class NursePayrollGenerator {
     }
 
     public NursePayroll getOrCreatePayroll(Nurse nurse, YearMonth month) {
+        if(nurse.getPayrollStartDate().isAfter(month.atEndOfMonth())) {
+            throw new IllegalArgumentException("Nurse's payroll start date is after the requested month");
+        }
+        else if(nurse.getTerminationDate() != null && nurse.getTerminationDate().isBefore(month.atDay(1))) {
+            throw new IllegalArgumentException("Nurse's termination date is before the requested month");
+        }
+        else if(month.compareTo(YearMonth.now()) > 0) {
+            throw new IllegalArgumentException("Cannot create payroll for future months");
+        }
         return payrollRepository
                 .findByNurseIdAndYearAndMonth(nurse.getId(), month)
                 .orElseGet(() -> payrollRepository.save(createPayroll(nurse, month)));

@@ -2,6 +2,7 @@ package com.dentistarchive.service.provider;
 
 import com.dentistarchive.dto.update.NursePayrollUpdateDto;
 import com.dentistarchive.entity.nurse.NursePayroll;
+import com.dentistarchive.enums.NursePayrollStatus;
 import org.springframework.stereotype.Component;
 
 
@@ -17,6 +18,7 @@ public class NursePayrollProvider {
         nurse.setDeduction(updateDto.getDeduction());
         nurse.setPaymentDate(updateDto.getPaymentDate());
         nurse.setNotes(updateDto.getNotes());
+        nurse.setLocked(!(updateDto.getStatus() == NursePayrollStatus.CONFIRMED));
 
         return nurse;
     }

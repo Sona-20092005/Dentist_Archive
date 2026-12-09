@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import static com.dentistarchive.utils.ScheduleUtils.isTimeRangeValid;
@@ -24,12 +25,14 @@ public class NurseWorkLogValidator {
     public void validate(NurseWorkLog workLog, Nurse nurse) {
         validateInputs(workLog, nurse);
         validateTimeRanges(workLog);
+        validateDate(workLog);
         validateNoOverlap(workLog);
     }
 
     public void validateUpdate(NurseWorkLog workLog, Nurse nurse) {
         validateInputs(workLog, nurse);
         validateTimeRanges(workLog);
+        validateDate(workLog);
         validateNoOverlapUpdate(workLog);
     }
 
@@ -42,6 +45,13 @@ public class NurseWorkLogValidator {
             throw new IllegalStateException("time ranges is not valid");
         }
     }
+
+    private void validateDate(NurseWorkLog nurseWorkLog) {
+        if (nurseWorkLog.getDate().isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("Date cannot be in the future");
+        }
+    }
+
 
     private void validateInputs(NurseWorkLog workLog, Nurse nurse) {
         switch (workLog.getWorkType()) {

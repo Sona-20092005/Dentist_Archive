@@ -22,12 +22,23 @@ spring:
         query:
           in_clause_parameter_padding: true
           fail_on_pagination_over_collection_fetch: true
+  servlet:
+    multipart:
+      max-file-size: 1GB
+      max-request-size: 1GB
 logging:
   level:
     liquibase: INFO
     org.springframework.boot.liquibase: INFO
     org.hibernate.SQL: DEBUG
     org.hibernate.orm.jdbc.bind: TRACE
+
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+  access-key: ${MINIO_ACCESS_KEY:minioadmin}
+  secret-key: ${MINIO_SECRET_KEY:minioadmin123}
+  bucket: ${MINIO_BUCKET:patient-images}
+
 
 app:
   jwt:

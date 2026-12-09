@@ -4,6 +4,14 @@ import java.util.Objects;
 
 public abstract class CommonErrorCodeException extends RuntimeException {
 
+    protected CommonErrorCodeException() {
+        super();
+    }
+
+    protected CommonErrorCodeException(String message, Throwable cause) {
+        super(message, cause);
+    }
+
     public abstract String getErrorCode();
 
     @Override

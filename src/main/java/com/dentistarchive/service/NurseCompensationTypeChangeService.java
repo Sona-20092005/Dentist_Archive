@@ -14,7 +14,6 @@ import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
@@ -74,6 +73,7 @@ public class NurseCompensationTypeChangeService extends BaseReadOnlyService<Nurs
                 nurseRepository.save(nurse);
             }
 
+            // TODO: 11/17/2026 what do i return if i actually don't create something here 
             return nurseCompensationTypeChangeProvider.create(createDto);
         }
         else {
@@ -82,7 +82,7 @@ public class NurseCompensationTypeChangeService extends BaseReadOnlyService<Nurs
         }
     }
 
-    @Transactional(propagation = Propagation.NEVER)
+    @Transactional
     public NurseCompensationTypeChange update(UUID id, @Valid NurseCompensationTypeChangeUpdateDto updateDto) {
         NurseCompensationTypeChange change = getByIdOrElseThrow(id);
         accessValidator.validateAccess(change);
